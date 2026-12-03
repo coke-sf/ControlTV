@@ -13,7 +13,7 @@ No hace falta instalar nada a mano en la TV: Control TV instala (y actualiza) Su
 ┌──────────── MacBook ─────────────┐        WiFi / ADB         ┌─────────────── TV ────────────────┐
 │ Control TV (barra de menús)      │  ───────────────────────▶ │ input keyevent / text  → la app   │
 │  · teclado y trackpad → teclas   │   adb shell persistente   │                          al frente │
-│  · arrastrar .apk  → adb install │  ───────────────────────▶ │ Package Manager                   │
+│  · arrastrar .apk  → pm install  │  ───────────────────────▶ │ Package Manager                   │
 │  · arrastrar .srt  → adb push    │  ───────────────────────▶ │ Subtítulos TV (servicio + ventana │
 │  · órdenes de subtítulos         │   am startservice -a …    │   superpuesta con el texto)       │
 │  · micrófono → whisper.cpp       │                           │                                   │
@@ -67,9 +67,9 @@ Abrir control · Inicio · Atrás · Reproducir/Pausa · Volumen · Silenciar ·
 
 Arrastra a la ventana uno o varios archivos:
 
-- `.apk` normales: se instalan con `adb install -r -t`. `-r` actualiza conservando los datos y `-t` permite APK de prueba.
+- `.apk` normales: se instalan con una sesión del Package Manager de la TV (`cmd package install-create -r -t`, luego `install-write` e `install-commit`). Control TV envía el archivo por `adb shell` contando los bytes, así puede mostrar el progreso real. `-r` actualiza conservando los datos y `-t` permite APK de prueba.
 - **APK divididos:** `.apks`, `.xapk`, `.apkm`, o varias partes `.apk` sueltas de una misma app. Se instalan juntos y solo con las partes que sirven para el procesador de la TV. Si traen datos `.obb`, también se copian.
-- Muestra el progreso y avisa con un sonido al terminar.
+- Muestra una barra de progreso con MB enviados, velocidad y tiempo restante. Mientras la TV verifica e instala, la barra queda animada. Tiene botón **Cancelar**, y la instalación se corta sola si la TV deja de recibir datos por 60 s. Avisa con un sonido al terminar.
 - Si falla, explica el motivo en español. Por ejemplo: firmado con otra clave, versión más nueva ya instalada, procesador o Android no compatibles, sin espacio, archivo dañado o partes faltantes.
 
 ### Subtítulos `.srt`
