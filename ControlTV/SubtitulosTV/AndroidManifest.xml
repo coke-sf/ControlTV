@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Subtítulos TV: dibuja un .srt encima de cualquier app. Lo maneja Control TV (Mac) por ADB. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="local.subtv"
+    android:versionCode="2"
+    android:versionName="1.1">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="33" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <!-- Para saber qué app está al frente (lo concede Control TV con appops GET_USAGE_STATS). -->
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
+    </queries>
+    <application android:label="Subtítulos TV" android:debuggable="true" android:allowBackup="false">
+        <service android:name=".Sub" android:exported="true" />
+    </application>
+</manifest>

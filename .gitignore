@@ -1,0 +1,12 @@
+# Compilados
+ControlTV/build/
+ControlTV/SubtitulosTV/out/
+*.apk
+*.idsig
+*.class
+*.dex
+
+# Ajustes locales de Claude Code
+.claude/settings.local.json
+
+.DS_Store
